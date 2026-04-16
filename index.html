@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Татьяна Губошлёп 🛠️ Губозакаточная машинка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fdeff2 0%, #f8e3e9 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            padding: 30px 20px;
+        }
+
+        .card {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            box-shadow: 0 25px 40px -10px rgba(140, 40, 60, 0.25), 0 8px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px 35px;
+            border: 1px solid rgba(255, 220, 220, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #4a1e2e;
+            text-shadow: 4px 4px 0 #ffd9e4;
+            margin-bottom: 8px;
+            line-height: 1.1;
+            word-break: break-word;
+        }
+
+        .subhead {
+            font-size: 1.4rem;
+            color: #6d3b4c;
+            margin-bottom: 30px;
+            font-weight: 400;
+            border-left: 6px solid #b94e6b;
+            padding-left: 20px;
+            font-style: italic;
+        }
+
+        .buy-section {
+            background: #fff0f3;
+            border-radius: 60px;
+            padding: 28px 30px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.8), 0 12px 18px -8px rgba(160, 60, 80, 0.2);
+            border: 1px solid #ffccd5;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #2d141c;
+        }
+
+        .product-title span {
+            background: #b94e6b;
+            color: white;
+            font-size: 1rem;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin-left: 12px;
+            vertical-align: middle;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .price {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #1f0e13;
+            margin: 0 20px;
+        }
+
+        .buy-button {
+            background: #b94e6b;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.7rem;
+            padding: 16px 40px;
+            border-radius: 100px;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #5e2a38, 0 6px 18px rgba(185, 78, 107, 0.4);
+            transition: all 0.08s linear;
+            border: 1px solid #ffb0c3;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .buy-button:hover {
+            transform: translateY(3px);
+            box-shadow: 0 9px 0 #5e2a38, 0 10px 20px rgba(185, 78, 107, 0.35);
+            background: #c75f7e;
+        }
+
+        .buy-button:active {
+            transform: translateY(10px);
+            box-shadow: 0 2px 0 #5e2a38, 0 8px 16px rgba(185, 78, 107, 0.3);
+        }
+
+        .photo-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #3c1b26;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .photo-title:before, .photo-title:after {
+            content: "✦";
+            font-size: 2rem;
+            color: #b94e6b;
+            opacity: 0.7;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .photo-card {
+            background: #fce4e9;
+            border-radius: 40px;
+            padding: 18px 18px 22px;
+            box-shadow: 0 20px 30px -5px rgba(100, 30, 50, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+            transition: transform 0.2s;
+            flex: 1 1 220px;
+            max-width: 300px;
+            border: 1px solid #fec7d3;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.02);
+            background: #ffeef2;
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #e2c1ca;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 4px 8px rgba(60, 20, 30, 0.08), 0 6px 0 #8f5869;
+            margin-bottom: 16px;
+            overflow: hidden;
+            border: 2px solid #f2b6c4;
+        }
+
+        /* Поскольку .bmp не всегда корректно отображаются во всех браузерах,
+           но мы всё равно вставляем их как картинки. Плюс добавляем запасной стиль,
+           если картинка не загрузится — показываем милый паттерн и надпись. */
+        .bmp-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #dbb6c0;
+            color: #4f2e38;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .bmp-image::before {
+            content: "🖼️ " attr(alt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 1.1rem;
+            background: #e7ccd3;
+            color: #3a1e27;
+        }
+
+        /* Если изображение загружено — скрываем псевдоэлемент */
+        .bmp-image[src] {
+            /* оставляем как есть */
+        }
+
+        /* если src битый, увидим alt, но мы ещё делаем fallback через onerror, но стили поддержат */
+        .photo-label {
+            text-align: center;
+            font-weight: 600;
+            color: #3f1f29;
+            background: #ffe2e9;
+            padding: 8px 0;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footnote {
+            margin-top: 30px;
+            text-align: right;
+            color: #7d4e5d;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            border-top: 1px dashed #c28194;
+            padding-top: 22px;
+        }
+
+        .footnote i {
+            font-style: normal;
+            background: #f1d3dc;
+            padding: 5px 12px;
+            border-radius: 50px;
+        }
+
+        /* адаптив */
+        @media (max-width: 650px) {
+            .card {
+                padding: 28px 18px;
+            }
+            h1 {
+                font-size: 2.6rem;
+            }
+            .buy-section {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                gap: 18px;
+            }
+            .price {
+                font-size: 2.2rem;
+            }
+            .buy-button {
+                font-size: 1.5rem;
+                padding: 18px 20px;
+            }
+        }
+
+        /* декоративная эстетика */
+        .bmp-image {
+            transition: opacity 0.2s;
+        }
+        .photo-frame {
+            background: #dbbcc6 radial-gradient(circle at 30% 20%, #f3d9e0, #cfa9b6);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Татьяна Губошлёп</h1>
+        <div class="subhead">роскошь закатки губ • официальный поставщик</div>
+        
+        <!-- Блок покупки Губозакаточной машинки -->
+        <div class="buy-section">
+            <div class="product-title">
+                ГУБОЗАКАТОЧНАЯ МАШИНКА <span>NEW 2026</span>
+            </div>
+            <div class="price">₽ 13 900</div>
+            <button class="buy-button" id="buyBtn" type="button">⚡ КУПИТЬ ⚡</button>
+        </div>
+
+        <!-- Фото галерея p1.bmp p2.bmp p3.bmp -->
+        <div class="photo-title">модельный ряд • bmp коллекция</div>
+        <div class="gallery">
+            <!-- Карточка 1: p1.bmp -->
+            <div class="photo-card">
+                <div class="photo-frame">
+                    <img class="bmp-image" src="p1.bmp" alt="p1.bmp (губозакаточная машинка, вид спереди)" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <!-- фолбэк на случай, если bmp не грузится — покажем красивую заглушку -->
+                    <div class="bmp-fallback" style="display: none; width:100%; height:100%; align-items:center; justify-content:center; background: #eacec3; border-radius: 30px; flex-direction: column; color:#3f2830;">
+                        <div style="font-size: 3rem;">🛠️</div>
+                        <div style="font-weight:bold;">p1.bmp</div>
+                        <div style="font-size:0.9rem;">(bmp preview)</div>
+                    </div>
+                </div>
+                <div class="photo-label">p1.bmp</div>
+            </div>
+            <!-- Карточка 2: p2.bmp -->
+            <div class="photo-card">
+                <div class="photo-frame">
+                    <img class="bmp-image" src="p2.bmp" alt="p2.bmp (комплектация, механизм)" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="bmp-fallback" style="display: none; width:100%; height:100%; align-items:center; justify-content:center; background: #e0cdc0; border-radius: 30px; flex-direction: column; color:#3f2830;">
+                        <div style="font-size: 3rem;">⚙️</div>
+                        <div style="font-weight:bold;">p2.bmp</div>
+                        <div style="font-size:0.9rem;">(bmp preview)</div>
+                    </div>
+                </div>
+                <div class="photo-label">p2.bmp</div>
+            </div>
+            <!-- Карточка 3: p3.bmp -->
+            <div class="photo-card">
+                <div class="photo-frame">
+                    <img class="bmp-image" src="p3.bmp" alt="p3.bmp (крупный план, закатка)" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="bmp-fallback" style="display: none; width:100%; height:100%; align-items:center; justify-content:center; background: #e5d3c0; border-radius: 30px; flex-direction: column; color:#3f2830;">
+                        <div style="font-size: 3rem;">✨</div>
+                        <div style="font-weight:bold;">p3.bmp</div>
+                        <div style="font-size:0.9rem;">(bmp preview)</div>
+                    </div>
+                </div>
+                <div class="photo-label">p3.bmp</div>
+            </div>
+        </div>
+        <div class="footnote">
+            <i>🛒 нажмите «купить» — и ваш рот будет в надёжных руках Татьяны Губошлёп</i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Обработчик кнопки "КУПИТЬ"
+            const buyBtn = document.getElementById('buyBtn');
+            if (buyBtn) {
+                buyBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Эмуляция покупки — красивое уведомление (можно доработать, но по заданию просто страница)
+                    alert('🛍️ Спасибо за заказ!\nГубозакаточная машинка уже едет к вам.\n— Татьяна Губошлёп, лично.');
+                    // Доп. фича: небольшой конфетти в консоли (не обязательно)
+                    console.log('%c💋 ГУБОЗАКАТОЧНАЯ МАШИНКА — ЗАКАЗ ПРИНЯТ 💋', 'font-size:16px; background:#b94e6b; color:white; padding:4px 12px; border-radius:30px;');
+                });
+            }
+
+            // Если какие-то BMP всё-таки не отображаются, уже есть onerror inline, но добавим проверку для всех img 
+            // и гарантируем, что fallback покажется. 
+            // Однако в HTML мы уже прописали onerror, но на всякий случай продублируем логику для всех .bmp-image
+            const bmpImages = document.querySelectorAll('.bmp-image');
+            bmpImages.forEach(img => {
+                // на случай если onerror не сработал (очень редкий кейс), принудительно проверим
+                if (img.complete && img.naturalWidth === 0) {
+                    // скрываем img и показываем соседний fallback
+                    img.style.display = 'none';
+                    const fallback = img.nextElementSibling;
+                    if (fallback && fallback.classList.contains('bmp-fallback')) {
+                        fallback.style.display = 'flex';
+                    }
+                } else {
+                    // дополнительно вешаем обработчик на будущую ошибку, если вдруг еще не загрузилось
+                    img.addEventListener('error', function handleErr() {
+                        this.style.display = 'none';
+                        const fb = this.nextElementSibling;
+                        if (fb && fb.classList.contains('bmp-fallback')) {
+                            fb.style.display = 'flex';
+                        }
+                    });
+                }
+            });
+
+            // Делаем страницу живой — добавим немного стиля при наведении на заголовок
+            const header = document.querySelector('h1');
+            if(header) {
+                header.addEventListener('mouseenter', () => {
+                    header.style.transition = 'text-shadow 0.2s';
+                    header.style.textShadow = '6px 6px 0 #ffc1d1';
+                });
+                header.addEventListener('mouseleave', () => {
+                    header.style.textShadow = '4px 4px 0 #ffd9e4';
+                });
+            }
+
+            // Приятный бонус: если файлы bmp лежат рядом и браузер их отобразит — отлично.
+            // если нет — мы видим стильные заглушки с именами файлов.
+        })();
+    </script>
+    <!-- небольшая ремарка: BMP поддерживаются не всеми браузерами одинаково,
+         но в Chrome/Edge часто отображаются. На случай проблем мы сделали fallback div. 
+         Так что даже если картинки нет, всё равно видно p1, p2, p3. -->
+</body>
+</html>
